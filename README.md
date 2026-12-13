@@ -43,4 +43,4 @@ Written with AI assistance and checked by automated tests.
 
 - This sample on itch.io: <https://kelvarion.itch.io/godot-hitbox-hurtbox>
 - Top-Down Combat, Hitbox & Enemy AI Kit (separate paid kit with health, i-frames, damage numbers and an enemy
-  brain, not in this repository): <https://kelvarionworks.com/assets/#godot-combat-ai>
+  brain, not in this repository): <https://kelvarionworks.com/assets/?utm_source=github#godot-combat-ai>
