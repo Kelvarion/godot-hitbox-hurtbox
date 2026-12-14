@@ -33,7 +33,7 @@ points away from the attacker. Critical hits and re-hits for spikes are built in
 
 ## How it was made
 
-Written with AI assistance and checked by automated tests.
+Made with AI tools: the code is written by AI and checked by automated tests.
 
 ## License
 
@@ -41,5 +41,7 @@ Written with AI assistance and checked by automated tests.
 
 ## More
 
+- Tutorial for the full kit: <https://kelvarionworks.com/assets/docs/combat-ai/tutorial/>
+- Documentation: <https://kelvarionworks.com/assets/docs/combat-ai/>
 - This sample on itch.io: <https://kelvarion.itch.io/godot-hitbox-hurtbox>
 - Top-Down Combat, Hitbox and Enemy AI Kit (separate paid kit, $15, not in this repository): health with invincibility frames, damage numbers and an enemy brain. Buy on itch: <https://kelvarion.itch.io/godot-hitbox-hurtbox>
