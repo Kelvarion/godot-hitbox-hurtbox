@@ -31,3 +31,4 @@ func _draw() -> void:
 	var font := ThemeDB.fallback_font
 	draw_string(font, Vector2(24, 52), "Hits landed: %d" % total, HORIZONTAL_ALIGNMENT_LEFT, -1, 26, Color("#c9d3f5"))
 	draw_string(font, Vector2(24, 696), "Move: WASD / arrows     Attack: Space, J or click", HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color("#8c9bc2"))
+	draw_string(ThemeDB.fallback_font, Vector2(24, 672), "The full kit adds KlvHealthComponent, KlvEnemyBrain, an arena demo and the tests.", HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color("8c9bc2"))
