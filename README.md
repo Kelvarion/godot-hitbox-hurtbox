@@ -64,9 +64,10 @@ godot --headless --path . -s res://tests/check_hitbox.gd
 
 Exits 0 when every check passes.
 
-## How it was made
+## Tests and art
 
-Made with AI tools. The code was written with AI assistance and checked by automated tests.
+Checked by automated tests.
+The demo uses pixel art by Kenney (CC0) and the font Jersey 15 (SIL OFL 1.1), see `demo/art/CREDITS.txt`.
 
 ## Also from Kelvarion Works
 

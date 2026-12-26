@@ -1,5 +1,7 @@
 extends Node2D
-## A training dummy: a KlvHurtbox2D that wobbles and counts the hits it takes.
+## A barrel to train on: a KlvHurtbox2D that wobbles and counts the hits it takes.
+
+const Art := preload("res://demo/art.gd")
 
 signal struck(total: int)
 
@@ -41,7 +43,8 @@ func _process(_delta: float) -> void:
 
 
 func _draw() -> void:
-	draw_circle(Vector2(0, 26), 22.0, Color(0, 0, 0, 0.3))
-	draw_circle(Vector2.ZERO, 27.0, Color("#0b1020"))
-	draw_circle(Vector2.ZERO, 24.0, Color.WHITE if flash > 0.0 else Color("#ff9d5c"))
-	draw_string(ThemeDB.fallback_font, Vector2(-30, 6), str(hits), HORIZONTAL_ALIGNMENT_CENTER, 60, 20, Color("#0b1020"))
+	draw_set_transform(Vector2(0, 21), 0.0, Vector2(1.0, 0.42))
+	draw_circle(Vector2.ZERO, 21.0, Color(0.25, 0.1, 0.1, 0.35))
+	draw_set_transform(Vector2.ZERO)
+	Art.tile(self, 82, Vector2.ZERO, Color(6, 6, 6) if flash > 0.0 else Color.WHITE, false, _offset.x * 0.02)
+	Art.words(self, Vector2(-40, -32), str(hits), 26, Color("#ffd27a"), HORIZONTAL_ALIGNMENT_CENTER, 80.0)

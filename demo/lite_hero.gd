@@ -1,6 +1,7 @@
 extends Node2D
 ## Lite demo hero: walk around and swing a KlvHitbox2D.
 
+const Art := preload("res://demo/art.gd")
 const SPEED := 220.0
 const REACH := 40.0
 const SWING_TIME := 0.14
@@ -56,7 +57,7 @@ func _physics_process(delta: float) -> void:
 	var direction := (Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down") + keys).limit_length(1.0)
 	if direction != Vector2.ZERO:
 		facing = direction.normalized()
-	position = (position + direction * SPEED * delta).clamp(Vector2(60, 110), Vector2(1220, 630))
+	position = (position + direction * SPEED * delta).clamp(Vector2(80, 150), Vector2(1200, 646))
 
 
 func _process(_delta: float) -> void:
@@ -64,13 +65,17 @@ func _process(_delta: float) -> void:
 
 
 func _draw() -> void:
-	draw_circle(Vector2(0, 18), 15.0, Color(0, 0, 0, 0.3))
-	draw_circle(Vector2.ZERO, 19.0, Color("#0b1020"))
-	draw_circle(Vector2.ZERO, 16.0, Color("#5ad1ff"))
-	var side := facing.orthogonal() * 6.0
-	draw_circle(facing * 8.0 + side, 3.0, Color("#0b1020"))
-	draw_circle(facing * 8.0 - side, 3.0, Color("#0b1020"))
+	var left := facing.x < 0.0
+	draw_set_transform(Vector2(0, 21), 0.0, Vector2(1.0, 0.42))
+	draw_circle(Vector2.ZERO, 19.0, Color(0.25, 0.1, 0.1, 0.35))
+	draw_set_transform(Vector2.ZERO)
+	Art.tile(self, 97, Vector2(0, -2), Color.WHITE, left)
 	if swing_left > 0.0:
-		var from := facing.angle() - 1.1 + (1.0 - swing_left / SWING_TIME) * 0.5
-		draw_arc(Vector2.ZERO, REACH + 12.0, from, from + 1.6, 18, Color(1, 1, 1, 0.9), 7.0)
-		draw_arc(Vector2.ZERO, REACH + 12.0, from, from + 1.6, 18, Color("#ffc857"), 3.0)
+		var progress := 1.0 - swing_left / SWING_TIME
+		var angle := facing.angle() - 1.25 + progress * 2.1
+		for i in 7:
+			var back := angle - 0.17 * float(i)
+			draw_arc(Vector2.ZERO, REACH + 12.0, back - 0.17, back, 4, Color(1.0, 0.95, 0.86, 0.95 - 0.13 * float(i)), 16.0 - float(i) * 2.0)
+		Art.tile(self, 106, Vector2.from_angle(angle) * REACH, Color.WHITE, false, angle + PI / 2.0)
+	else:
+		Art.tile(self, 106, Vector2(-15.0 if left else 15.0, 2.0), Color.WHITE, left, -0.35 if left else 0.35)
